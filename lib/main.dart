@@ -1,7 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'firebase_options.dart';
+import 'providers/auth_provider.dart';
+import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
-void main() => runApp(const MoweeApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => AuthProvider(),
+      child: const MoweeApp(),
+    ),
+  );
+}
 
 class MoweeApp extends StatelessWidget {
   const MoweeApp({super.key});
@@ -12,9 +26,7 @@ class MoweeApp extends StatelessWidget {
       title: 'Mowee',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
-      themeMode: ThemeMode.system,
-      home: const Scaffold(body: Center(child: Text('Mowee'))),
+      home: const SplashScreen(),
     );
   }
 }
