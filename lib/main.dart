@@ -5,13 +5,21 @@ import 'firebase_options.dart';
 import 'providers/auth_provider.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
+import 'providers/bahan_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(
-    ChangeNotifierProvider(
-      create: (_) => AuthProvider(),
+    runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProxyProvider<AuthProvider, BahanProvider>(
+          create: (_) => BahanProvider(),
+          update: (_, auth, prev) =>
+              (prev ?? BahanProvider())..bind(auth.user?.uid),
+        ),
+      ],
       child: const MoweeApp(),
     ),
   );
