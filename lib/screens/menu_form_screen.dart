@@ -27,6 +27,7 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
   final _form = GlobalKey<FormState>();
   late final _nama = TextEditingController(text: widget.menu?.nama ?? '');
   final List<_Row> _rows = [];
+  late final Set<String> _tag = {...?widget.menu?.tag};
   bool _saving = false;
 
   bool get _isEdit => widget.menu != null;
@@ -101,6 +102,7 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
       id: widget.menu?.id ?? '',
       nama: _nama.text.trim(),
       bahan: bahan,
+      tag: _tag.toList(),
     );
 
     setState(() => _saving = true);
@@ -119,6 +121,25 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
           SnackBar(content: Text(_isEdit ? 'Menu diperbarui' : 'Menu ditambahkan')));
+  }
+
+  
+  Widget _tagChip(String label, String value) {
+    final on = _tag.contains(value);
+    return FilterChip(
+      label: Text(label),
+      selected: on,
+      showCheckmark: false,
+      selectedColor: AppColors.pandan,
+      backgroundColor: AppColors.kapas,
+      side: BorderSide(color: on ? AppColors.pandan : AppColors.rotan),
+      shape: const StadiumBorder(),
+      labelStyle: TextStyle(
+        fontWeight: FontWeight.w800,
+        color: on ? Colors.white : AppColors.kopi,
+      ),
+      onSelected: (v) => setState(() => v ? _tag.add(value) : _tag.remove(value)),
+    );
   }
 
   @override
@@ -152,6 +173,20 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
                 if (s.length < 3) return 'Nama terlalu pendek';
                 return null;
               },
+            ),
+                        const SizedBox(height: 16),
+            const Text('Ciri menu',
+                style: TextStyle(
+                    color: AppColors.sogan,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                _tagChip('Pedas', MenuTag.pedas),
+                _tagChip('Seafood', MenuTag.seafood),
+              ],
             ),
             const SizedBox(height: 22),
             Text('Bahan yang dipakai',

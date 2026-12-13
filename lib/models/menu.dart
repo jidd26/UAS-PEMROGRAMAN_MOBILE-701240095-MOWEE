@@ -28,12 +28,26 @@ class BahanMenu {
       };
 }
 
+class MenuTag {
+  static const pedas = 'pedas';
+  static const seafood = 'seafood';
+}
+
+String labelTag(String t) =>
+    t.isEmpty ? t : t[0].toUpperCase() + t.substring(1);
+
 class Menu {
   final String id;
   final String nama;
   final List<BahanMenu> bahan;
+  final List<String> tag;
 
-  const Menu({this.id = '', required this.nama, required this.bahan});
+  const Menu({
+    this.id = '',
+    required this.nama,
+    required this.bahan,
+    this.tag = const [],
+  });
 
   factory Menu.fromMap(String id, Map<String, dynamic> m) => Menu(
         id: id,
@@ -41,11 +55,13 @@ class Menu {
         bahan: ((m['bahan'] as List?) ?? [])
             .map((e) => BahanMenu.fromMap(Map<String, dynamic>.from(e as Map)))
             .toList(),
+        tag: ((m['tag'] as List?) ?? []).map((e) => e.toString()).toList(),
       );
 
   Map<String, dynamic> toMap() => {
         'nama': nama,
         'bahan': bahan.map((b) => b.toMap()).toList(),
+        'tag': tag,
       };
 
   /// Biaya per porsi, dihitung dari harga bahan terbaru.
