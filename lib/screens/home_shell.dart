@@ -4,6 +4,7 @@ import 'account_screen.dart';
 import 'home_screen.dart';
 import 'placeholder_page.dart';
 import 'bahan_screen.dart';
+import 'menu_screen.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -30,10 +31,9 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: _index,
         children: [
-          HomeScreen(onCreatePlan: () => setState(() => _index = 2)),
+          HomeScreen(onCreatePlan: () => setState(() => _index = 3)),
           const BahanScreen(),
-          const PlaceholderPage(
-              title: 'Menu', icon: Icons.menu_book_outlined),
+          const MenuScreen(),
           const PlaceholderPage(
               title: 'Rencana', icon: Icons.calendar_month_outlined),
           const AccountScreen(),
