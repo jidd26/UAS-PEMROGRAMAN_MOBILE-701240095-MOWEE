@@ -19,4 +19,15 @@ void main() {
     ]);
     expect(menu.biaya([]), 0);
   });
+
+    test('tag menu tersimpan dan terbaca kembali', () {
+    const m = Menu(nama: 'Ayam Geprek', bahan: [], tag: [MenuTag.pedas]);
+    final copy = Menu.fromMap('1', m.toMap());
+    expect(copy.tag, [MenuTag.pedas]);
+  });
+
+  test('menu lama tanpa tag terbaca kosong', () {
+    final m = Menu.fromMap('1', {'nama': 'Lama', 'bahan': []});
+    expect(m.tag, isEmpty);
+  });
 }
