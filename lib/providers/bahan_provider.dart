@@ -14,6 +14,7 @@ class BahanProvider extends ChangeNotifier {
   String? error;
 
   int get totalCount => _items.length;
+  List<Bahan> get all => List.unmodifiable(_items);
 
   List<Bahan> get items {
     final q = _query.trim().toLowerCase();

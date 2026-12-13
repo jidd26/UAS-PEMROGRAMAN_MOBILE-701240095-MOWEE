@@ -6,6 +6,7 @@ import 'providers/auth_provider.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 import 'providers/bahan_provider.dart';
+import 'providers/menu_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,8 +17,14 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProxyProvider<AuthProvider, BahanProvider>(
           create: (_) => BahanProvider(),
+          
           update: (_, auth, prev) =>
               (prev ?? BahanProvider())..bind(auth.user?.uid),
+        ),
+                ChangeNotifierProxyProvider<AuthProvider, MenuProvider>(
+          create: (_) => MenuProvider(),
+          update: (_, auth, prev) =>
+              (prev ?? MenuProvider())..bind(auth.user?.uid),
         ),
       ],
       child: const MoweeApp(),
