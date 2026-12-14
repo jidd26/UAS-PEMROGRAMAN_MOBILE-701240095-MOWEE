@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import '../widgets/floating_nav_bar.dart';
+import '../widgets/reminder_sync.dart';
 import 'account_screen.dart';
-import 'home_screen.dart';
-import 'placeholder_page.dart';
 import 'bahan_screen.dart';
+import 'budget_screen.dart';
+import 'home_screen.dart';
 import 'menu_screen.dart';
+import 'rencana_screen.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -24,25 +26,32 @@ class _HomeShellState extends State<HomeShell> {
     NavItem(Icons.person_outline, 'Akun'),
   ];
 
+  void _bukaBudget() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const BudgetScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBody: true,
-      body: IndexedStack(
-        index: _index,
-        children: [
-          HomeScreen(onCreatePlan: () => setState(() => _index = 3)),
-          const BahanScreen(),
-          const MenuScreen(),
-          const PlaceholderPage(
-              title: 'Rencana', icon: Icons.calendar_month_outlined),
-          const AccountScreen(),
-        ],
-      ),
-      bottomNavigationBar: FloatingNavBar(
-        items: _items,
-        currentIndex: _index,
-        onTap: (i) => setState(() => _index = i),
+    return ReminderSync(
+      child: Scaffold(
+        extendBody: true,
+        body: IndexedStack(
+          index: _index,
+          children: [
+            HomeScreen(onCreatePlan: _bukaBudget),
+            const BahanScreen(),
+            const MenuScreen(),
+            const RencanaScreen(),
+            const AccountScreen(),
+          ],
+        ),
+        bottomNavigationBar: FloatingNavBar(
+          items: _items,
+          currentIndex: _index,
+          onTap: (i) => setState(() => _index = i),
+        ),
       ),
     );
   }

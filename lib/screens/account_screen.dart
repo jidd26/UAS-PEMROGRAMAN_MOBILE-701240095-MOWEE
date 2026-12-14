@@ -5,6 +5,7 @@ import '../theme/app_colors.dart';
 import '../widgets/app_dialog.dart';
 import '../widgets/gradient_widgets.dart';
 import 'login_screen.dart';
+import '../screens/pengaturan_screen.dart';
 
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
@@ -95,7 +96,10 @@ class AccountScreen extends StatelessWidget {
                       bg: const Color(0xFFDCE5EF),
                       title: 'Pengaturan',
                       subtitle: 'Pengingat dan notifikasi',
-                      onTap: () => _soon(context),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                            builder: (_) => const PengaturanScreen()),
+                      ),
                     ),
                   ],
                 ),
