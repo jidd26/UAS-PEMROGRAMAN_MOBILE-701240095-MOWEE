@@ -4,7 +4,14 @@ import 'package:material_ui/material_ui.dart';
 class Muncul extends StatefulWidget {
   final Widget child;
   final int urutan;
-  const Muncul({super.key, required this.child, this.urutan = 0});
+  final double jarak;
+  final bool pudar;
+  const Muncul(
+      {super.key,
+      required this.child,
+      this.urutan = 0,
+      this.jarak = 18,
+      this.pudar = true});
 
   @override
   State<Muncul> createState() => _MunculState();
@@ -42,9 +49,9 @@ class _MunculState extends State<Muncul> with SingleTickerProviderStateMixin {
         animation: _a,
         child: widget.child,
         builder: (_, child) => Opacity(
-          opacity: _a.value,
+          opacity: widget.pudar ? _a.value : 1,
           child: Transform.translate(
-            offset: Offset(0, -18 * (1 - _a.value)),
+            offset: Offset(0, -widget.jarak * (1 - _a.value)),
             child: child,
           ),
         ),

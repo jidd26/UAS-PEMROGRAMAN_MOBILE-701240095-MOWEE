@@ -126,7 +126,14 @@ class PengaturanScreen extends StatelessWidget {
                   _snack(context, 'Notifikasi hanya tersedia di HP Android');
                   return;
                 }
-                if (!await svc.requestPermission()) return;
+                // UBAH: beri tahu kalau izin ditolak
+                if (!await svc.requestPermission()) {
+                  if (context.mounted) {
+                    _snack(context,
+                        'Izin notifikasi ditolak. Aktifkan lewat pengaturan HP.');
+                  }
+                  return;
+                }
                 await svc.tampilkanContoh();
               },
             ),

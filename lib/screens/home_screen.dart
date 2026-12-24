@@ -1,12 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
+import '../models/menu.dart'; // NEW
 import '../providers/jam_masak_provider.dart';
+import '../providers/menu_provider.dart'; // NEW
 import '../providers/rencana_provider.dart';
 import '../theme/app_colors.dart';
 import '../utils/format.dart';
 import '../utils/greeting.dart';
 import '../widgets/gradient_widgets.dart';
+import '../widgets/muncul.dart'; // NEW
+import 'pengaturan_screen.dart'; // NEW
 
 class HomeScreen extends StatelessWidget {
   final VoidCallback onCreatePlan;
@@ -20,6 +24,9 @@ class HomeScreen extends StatelessWidget {
     final hariIni = aktif?.hariIni;
     final besok = aktif?.besok;
     final t = Theme.of(context).textTheme;
+    // NEW: rincian bahan diambil dari menu
+    final menus = context.watch<MenuProvider>().items;
+    String rincian(String? id) => rincianBahan(menus, id);
 
     final hHari = jam.hari[DateTime.now().weekday - 1];
     final jamHariIni =
@@ -30,7 +37,8 @@ class HomeScreen extends StatelessWidget {
       children: [
         Stack(
           children: [
-            GradientHeader(
+            // UBAH: warna oren turun dari atas
+            Muncul(jarak: 120, pudar: false, child: GradientHeader(
               height: 210,
               child: SafeArea(
                 child: Padding(
@@ -54,17 +62,24 @@ class HomeScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      CircleAvatar(
-                        radius: 20,
-                        backgroundColor: Colors.white.withValues(alpha: 0.22),
-                        child: const Icon(Icons.notifications_none,
+                      // UBAH: lonceng membuka pengaturan pengingat
+                      IconButton(
+                        tooltip: 'Pengingat masak',
+                        style: IconButton.styleFrom(
+                            backgroundColor:
+                                Colors.white.withValues(alpha: 0.22)),
+                        icon: const Icon(Icons.notifications_none,
                             color: Colors.white),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                              builder: (_) => const PengaturanScreen()),
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
-            ),
+            )),
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 164, 24, 0),
               child: _BudgetCard(
@@ -84,6 +99,7 @@ class HomeScreen extends StatelessWidget {
                   cost: hariIni.biaya,
                   ingredients: hariIni.jumlahBahan,
                   jam: jamHariIni,
+                  bahan: rincian(hariIni.menuId), // NEW
                 )
               : const _EmptyToday(),
         ),
@@ -92,7 +108,9 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: _TomorrowTile(
-                title: 'Besok · ${besok.nama}', subtitle: rupiah(besok.biaya)),
+                title: 'Besok · ${besok.nama}',
+                // UBAH: tampilkan bahan besok
+                subtitle: '${rupiah(besok.biaya)}\n${rincian(besok.menuId)}'),
           ),
         ],
         Padding(
@@ -180,12 +198,14 @@ class _TodayMenuCard extends StatelessWidget {
   final int cost;
   final int ingredients;
   final String? jam;
+  final String bahan; // NEW
 
   const _TodayMenuCard({
     required this.name,
     required this.cost,
     required this.ingredients,
     this.jam,
+    required this.bahan,
   });
 
   @override
@@ -223,6 +243,13 @@ class _TodayMenuCard extends StatelessWidget {
                 Text('${rupiah(cost)} · $ingredients bahan',
                     style: const TextStyle(
                         color: AppColors.sogan, fontSize: 12.5)),
+                // NEW: rincian bahan
+                if (bahan.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text('Bahan: $bahan',
+                      style: const TextStyle(
+                          fontSize: 12.5, fontWeight: FontWeight.w700)),
+                ],
                 if (jam != null) ...[
                   const SizedBox(height: 8),
                   Container(
@@ -324,4 +351,16 @@ class _TomorrowTile extends StatelessWidget {
       ),
     );
   }
+}
+
+// NEW: contoh hasil "Bayam 1 ikat, Bawang 2 buah"
+String rincianBahan(List<Menu> menus, String? id) {
+  for (final m in menus) {
+    if (m.id == id) {
+      return m.bahan
+          .map((b) => '${b.nama} ${b.jumlah} ${b.satuan}')
+          .join(', ');
+    }
+  }
+  return '';
 }

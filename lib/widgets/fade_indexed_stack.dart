@@ -36,11 +36,7 @@ class _FadeIndexedStackState extends State<FadeIndexedStack>
   @override
   Widget build(BuildContext context) => FadeTransition(
         opacity: _fade,
-        // UBAH: tab juga naik sedikit
-        child: SlideTransition(
-          position: Tween(begin: const Offset(0, 0.03), end: Offset.zero)
-              .animate(_fade),
-          child: IndexedStack(index: widget.index, children: widget.children),
-        ),
+        // UBAH: tanpa geser, biar tidak ada celah di atas
+        child: IndexedStack(index: widget.index, children: widget.children),
       );
 }

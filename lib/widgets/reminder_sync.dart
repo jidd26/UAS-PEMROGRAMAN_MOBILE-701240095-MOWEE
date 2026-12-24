@@ -14,6 +14,7 @@ class ReminderSync extends StatefulWidget {
 
 class _ReminderSyncState extends State<ReminderSync> {
   String _last = '';
+  bool _izin = false; // NEW
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +28,15 @@ class _ReminderSyncState extends State<ReminderSync> {
       _last = sig;
       final data = jp.data;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        NotificationService.instance.sync(r, data);
+        // NEW: minta izin dulu, sekali saja
+        () async {
+          final svc = NotificationService.instance;
+          if (data.pengingat && !_izin) {
+            _izin = true;
+            await svc.requestPermission();
+          }
+          await svc.sync(r, data);
+        }();
       });
     }
     return widget.child;
