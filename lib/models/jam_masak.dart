@@ -26,7 +26,15 @@ class JamMasak {
   final bool sama;
   final List<JamHari> hari; // indeks 0 = Senin ... 6 = Minggu
 
-  JamMasak({this.pengingat = true, this.sama = true, required this.hari});
+  final int jam2; // NEW: jam masak kedua
+  final int menit2;
+
+  JamMasak(
+      {this.pengingat = true,
+      this.sama = true,
+      required this.hari,
+      this.jam2 = 17,
+      this.menit2 = 0});
 
   factory JamMasak.defaultValue() =>
       JamMasak(hari: List.generate(7, (_) => const JamHari()));
@@ -36,6 +44,8 @@ class JamMasak {
         .map((e) => JamHari.fromMap(Map<String, dynamic>.from(e as Map)))
         .toList();
     return JamMasak(
+      jam2: (m['jam2'] as num?)?.toInt() ?? 17,
+      menit2: (m['menit2'] as num?)?.toInt() ?? 0,
       pengingat: (m['pengingat'] as bool?) ?? true,
       sama: (m['sama'] as bool?) ?? true,
       hari: list.length == 7 ? list : List.generate(7, (_) => const JamHari()),
@@ -44,14 +54,23 @@ class JamMasak {
 
   Map<String, dynamic> toMap() => {
         'pengingat': pengingat,
+        'jam2': jam2,
+        'menit2': menit2,
         'sama': sama,
         'hari': hari.map((h) => h.toMap()).toList(),
       };
 
   String get signature => toMap().toString();
 
-  JamMasak copyWith({bool? pengingat, bool? sama, List<JamHari>? hari}) =>
+  JamMasak copyWith(
+          {bool? pengingat,
+          bool? sama,
+          List<JamHari>? hari,
+          int? jam2,
+          int? menit2}) =>
       JamMasak(
+        jam2: jam2 ?? this.jam2,
+        menit2: menit2 ?? this.menit2,
         pengingat: pengingat ?? this.pengingat,
         sama: sama ?? this.sama,
         hari: hari ?? this.hari,

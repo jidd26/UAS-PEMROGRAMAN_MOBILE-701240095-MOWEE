@@ -4,6 +4,7 @@ import '../providers/auth_provider.dart';
 import '../models/menu.dart'; // NEW
 import '../providers/jam_masak_provider.dart';
 import '../providers/menu_provider.dart'; // NEW
+import '../models/rencana.dart';
 import '../providers/rencana_provider.dart';
 import '../theme/app_colors.dart';
 import '../utils/format.dart';
@@ -21,8 +22,13 @@ class HomeScreen extends StatelessWidget {
     final name = context.watch<AuthProvider>().name;
     final aktif = context.watch<RencanaProvider>().aktif;
     final jam = context.watch<JamMasakProvider>().data;
-    final hariIni = aktif?.hariIni;
-    final besok = aktif?.besok;
+    // UBAH: bisa 1 atau 2 menu per hari
+    final now = DateTime.now();
+    final hariIni = aktif?.itemsPada(now) ?? <RencanaItem>[];
+    final besok =
+        aktif?.itemsPada(DateTime(now.year, now.month, now.day + 1)) ??
+            <RencanaItem>[];
+    final kali = aktif?.kali ?? 1;
     final t = Theme.of(context).textTheme;
     // NEW: rincian bahan diambil dari menu
     final menus = context.watch<MenuProvider>().items;
@@ -91,28 +97,32 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(28, 24, 28, 12),
           child: Text('Menu hari ini', style: t.titleLarge),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: hariIni != null
-              ? _TodayMenuCard(
-                  name: hariIni.nama,
-                  cost: hariIni.biaya,
-                  ingredients: hariIni.jumlahBahan,
-                  jam: jamHariIni,
-                  bahan: rincian(hariIni.menuId), // NEW
-                )
-              : const _EmptyToday(),
-        ),
-        if (besok != null) ...[
-          const SizedBox(height: 14),
+        if (hariIni.isEmpty)
+          const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24),
+              child: _EmptyToday()),
+        for (var i = 0; i < hariIni.length; i++)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: _TomorrowTile(
-                title: 'Besok · ${besok.nama}',
-                // UBAH: tampilkan bahan besok
-                subtitle: '${rupiah(besok.biaya)}\n${rincian(besok.menuId)}'),
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
+            child: _TodayMenuCard(
+              name: hariIni[i].nama,
+              cost: hariIni[i].biaya,
+              ingredients: hariIni[i].jumlahBahan,
+              jam: i == 1 && jam.pengingat && hHari.aktif
+                  ? fmtJam(jam.jam2, jam.menit2)
+                  : jamHariIni,
+              bahan: rincian(hariIni[i].menuId),
+            ),
           ),
-        ],
+        for (var i = 0; i < besok.length; i++)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 4, 24, 6),
+            child: _TomorrowTile(
+              title: 'Besok ${labelWaktu(i, kali)} · ${besok[i].nama}',
+              subtitle:
+                  '${rupiah(besok[i].biaya)}\n${rincian(besok[i].menuId)}',
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 22, 24, 0),
           child: FilledButton(

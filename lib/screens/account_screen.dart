@@ -6,15 +6,11 @@ import '../widgets/app_dialog.dart';
 import '../widgets/gradient_widgets.dart';
 import 'login_screen.dart';
 import '../screens/pengaturan_screen.dart';
+import 'profil_screen.dart'; // NEW
+import 'riwayat_screen.dart'; // NEW
 
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
-
-  void _soon(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('Segera hadir')));
-  }
 
   Future<void> _logout(BuildContext context) async {
     final ok = await showConfirmDialog(
@@ -79,16 +75,20 @@ class AccountScreen extends StatelessWidget {
                       color: AppColors.terakota,
                       bg: AppColors.terakotaMuda,
                       title: 'Profil',
-                      subtitle: 'Ubah nama dan email',
-                      onTap: () => _soon(context),
+                      subtitle: 'Ubah nama, email, kata sandi',
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const ProfilScreen()),
+                      ),
                     ),
                     _MenuRow(
                       icon: Icons.history,
                       color: AppColors.pandan,
                       bg: AppColors.pandanMuda,
                       title: 'Riwayat',
-                      subtitle: 'Rencana minggu sebelumnya',
-                      onTap: () => _soon(context),
+                      subtitle: 'Rencana yang pernah disimpan',
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const RiwayatScreen()),
+                      ),
                     ),
                     _MenuRow(
                       icon: Icons.tune,

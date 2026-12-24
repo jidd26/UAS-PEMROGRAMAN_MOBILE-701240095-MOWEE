@@ -75,12 +75,14 @@ class RencanaScreen extends StatelessWidget {
           Muncul(urutan: i, child: _DayRow(
             tanggal: aktif.tanggalHari(i),
             item: aktif.items[i],
-            hariIni: aktif.indexHariIni == i,
+            hariIni: DateUtils.isSameDay(aktif.tanggalHari(i), DateTime.now()),
+            waktu: labelWaktu(i, aktif.kali), // NEW
             jam: () {
               final h = jam.hari[aktif.tanggalHari(i).weekday - 1];
-              return (jam.pengingat && h.aktif)
-                  ? fmtJam(h.jam, h.menit)
-                  : null;
+              if (!jam.pengingat || !h.aktif) return null;
+              return i % aktif.kali == 1
+                  ? fmtJam(jam.jam2, jam.menit2)
+                  : fmtJam(h.jam, h.menit);
             }(),
           )),
         Padding(
@@ -107,12 +109,14 @@ class _DayRow extends StatelessWidget {
   final RencanaItem item;
   final bool hariIni;
   final String? jam;
+  final String waktu;
 
   const _DayRow({
     required this.tanggal,
     required this.item,
     required this.hariIni,
     this.jam,
+    required this.waktu,
   });
 
   @override
@@ -148,7 +152,8 @@ class _DayRow extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                         fontSize: 15, fontWeight: FontWeight.w700)),
-                Text('${rupiah(item.biaya)} · ${item.jumlahBahan} bahan',
+                Text(
+                    '${waktu.isEmpty ? '' : '$waktu · '}${rupiah(item.biaya)} · ${item.jumlahBahan} bahan',
                     style: const TextStyle(
                         color: AppColors.sogan, fontSize: 12.5)),
               ],

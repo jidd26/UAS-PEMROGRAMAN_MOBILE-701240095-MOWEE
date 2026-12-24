@@ -30,6 +30,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
   bool _tanpaPedas = false;
   bool _tanpaSeafood = false;
   bool _hemat = false;
+  int _kali = 1; // NEW
 
   @override
   void dispose() {
@@ -68,7 +69,8 @@ class _BudgetScreenState extends State<BudgetScreen> {
 
   String _labelHari(int i) {
     final n = DateTime.now();
-    return namaHari(DateTime(n.year, n.month, n.day + i));
+    final hari = namaHari(DateTime(n.year, n.month, n.day + i ~/ _kali));
+    return _kali == 1 ? hari : '$hari · ${labelWaktu(i, _kali)}';
   }
 
     void _buat() {
@@ -92,9 +94,9 @@ class _BudgetScreenState extends State<BudgetScreen> {
       return;
     }
     final hasil =
-        Rekomendasi.susun(pool, _bahan, nilai, hari: _hari, hemat: _hemat);
+        Rekomendasi.susun(pool, _bahan, nilai, hari: _hari * _kali, hemat: _hemat);
     if (hasil == null) {
-      final min = Rekomendasi.minimalBudget(pool, _bahan, hari: _hari);
+      final min = Rekomendasi.minimalBudget(pool, _bahan, hari: _hari * _kali);
       setState(() {
         _hasil = null;
         _error = min > 0
@@ -157,7 +159,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
       context,
       icon: Icons.check,
       title: 'Konfirmasi rencana?',
-      message: '$_hari menu untuk $_hari hari\n'
+      message: '${items.length} menu untuk $_hari hari\n'
           'Total ${rupiah(total)} · sisa ${rupiah(_nilai - total)}',
       confirmLabel: 'Konfirmasi',
       iconBg: AppColors.pandanMuda,
@@ -170,6 +172,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
     setState(() => _saving = true);
     final err = await provider.add(Rencana(
       budget: _nilai,
+      kali: _kali,
       mulai: DateTime(n.year, n.month, n.day),
       dibuat: n,
       items: items,
@@ -226,6 +229,30 @@ class _BudgetScreenState extends State<BudgetScreen> {
             ),
           ),
           const SizedBox(height: 16),
+          // NEW: pilih frekuensi masak
+          const Text('Masak sehari',
+              style: TextStyle(
+                  color: AppColors.sogan,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final k in [1, 2])
+                ChoiceChip(
+                  label: Text('$k kali'),
+                  selected: _kali == k,
+                  onSelected: (_) {
+                    setState(() {
+                      _kali = k;
+                      _hasil = null;
+                    });
+                  },
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
           const Text('Selera',
               style: TextStyle(
                   color: AppColors.sogan,
@@ -250,7 +277,8 @@ class _BudgetScreenState extends State<BudgetScreen> {
             const SizedBox(height: 22),
             _Ringkasan(budget: _nilai, total: total),
             const SizedBox(height: 18),
-            Text('Rekomendasi $_hari hari',
+            Text('Rekomendasi $_hari hari', // $_kali x sehari
+
                 style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 4),
             const Text('Ketuk ikon tukar kalau ada menu yang kurang cocok',
@@ -373,7 +401,9 @@ class _MenuRow extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                         fontSize: 15, fontWeight: FontWeight.w700)),
-                Text('${rupiah(biaya)} · ${menu.bahan.length} bahan',
+                Text(
+                    '${hari.contains('·') ? '${hari.split('· ').last} · ' : ''}'
+                    '${rupiah(biaya)} · ${menu.bahan.length} bahan',
                     style: const TextStyle(
                         color: AppColors.sogan, fontSize: 12.5)),
               ],

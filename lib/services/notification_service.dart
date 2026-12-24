@@ -75,8 +75,10 @@ class NotificationService {
       final tgl = rencana.tanggalHari(i);
       final h = jam.hari[tgl.weekday - 1];
       if (!h.aktif) continue;
-      final waktu = tz.TZDateTime(
-          tz.local, tgl.year, tgl.month, tgl.day, h.jam, h.menit);
+      // UBAH: masakan kedua memakai jam kedua
+      final kedua = i % rencana.kali == 1;
+      final waktu = tz.TZDateTime(tz.local, tgl.year, tgl.month, tgl.day,
+          kedua ? jam.jam2 : h.jam, kedua ? jam.menit2 : h.menit);
       if (!waktu.isAfter(now)) continue;
 
       final item = rencana.items[i];

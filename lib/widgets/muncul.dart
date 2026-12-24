@@ -33,7 +33,7 @@ class _MunculState extends State<Muncul> with SingleTickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final aktif = TickerMode.of(context);
+    final aktif = TickerMode.valuesOf(context).enabled;
     if (aktif && !_aktif) _c.forward(from: 0);
     _aktif = aktif;
   }

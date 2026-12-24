@@ -48,6 +48,8 @@ class JamMasakProvider extends ChangeNotifier {
   }
 
   Future<String?> setPengingat(bool v) => _simpan(data.copyWith(pengingat: v));
+  Future<String?> setJam2(int jam, int menit) =>
+      _simpan(data.copyWith(jam2: jam, menit2: menit)); // NEW
   Future<String?> setSama(bool v) => _simpan(data.setSama(v));
   Future<String?> setJam(int i, int jam, int menit) =>
       _simpan(data.setJam(i, jam, menit));

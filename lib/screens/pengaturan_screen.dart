@@ -115,6 +115,22 @@ class PengaturanScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (_) => const JamMasakScreen()),
               ),
             ),
+            // NEW: dipakai kalau masak 2x sehari
+            _row(
+              'Jam masak kedua',
+              'Untuk rencana 2x masak sehari',
+              Text(fmtJam(d.jam2, d.menit2),
+                  style: const TextStyle(
+                      color: AppColors.terakota, fontWeight: FontWeight.w700)),
+              onTap: () async {
+                final provider = context.read<JamMasakProvider>();
+                final t = await showTimePicker(
+                  context: context,
+                  initialTime: TimeOfDay(hour: d.jam2, minute: d.menit2),
+                );
+                if (t != null) await provider.setJam2(t.hour, t.minute);
+              },
+            ),
             _row(
               'Coba notifikasi',
               'Kirim contoh pengingat sekarang',

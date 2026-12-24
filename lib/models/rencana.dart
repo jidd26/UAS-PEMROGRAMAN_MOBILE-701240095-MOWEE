@@ -32,6 +32,7 @@ class Rencana {
   final DateTime mulai;
   final DateTime dibuat;
   final List<RencanaItem> items;
+  final int kali; // NEW: masak berapa kali sehari
 
   const Rencana({
     this.id = '',
@@ -39,6 +40,7 @@ class Rencana {
     required this.mulai,
     required this.dibuat,
     required this.items,
+    this.kali = 1,
   });
 
   int get total => items.fold(0, (s, i) => s + i.biaya);
@@ -46,6 +48,7 @@ class Rencana {
 
   factory Rencana.fromMap(String id, Map<String, dynamic> m) => Rencana(
         id: id,
+        kali: (m['kali'] as num?)?.toInt() == 2 ? 2 : 1,
         budget: (m['budget'] as num?)?.toInt() ?? 0,
         mulai: DateTime.fromMillisecondsSinceEpoch(
             (m['mulai'] as num?)?.toInt() ?? 0),
@@ -60,30 +63,21 @@ class Rencana {
   Map<String, dynamic> toMap() => {
         'budget': budget,
         'total': total,
+        'kali': kali,
         'mulai': mulai.millisecondsSinceEpoch,
         'dibuat': dibuat.millisecondsSinceEpoch,
         'items': items.map((i) => i.toMap()).toList(),
       };
 
+  // UBAH: satu hari bisa berisi 2 menu
   DateTime tanggalHari(int i) =>
-      DateTime(mulai.year, mulai.month, mulai.day + i);
+      DateTime(mulai.year, mulai.month, mulai.day + i ~/ kali);
 
-  int? get indexHariIni {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final start = DateTime(mulai.year, mulai.month, mulai.day);
-    final d = today.difference(start).inDays;
-    return (d >= 0 && d < items.length) ? d : null;
-  }
+  List<RencanaItem> itemsPada(DateTime t) => [
+        for (var i = 0; i < items.length; i++)
+          if (tanggalHari(i) == DateTime(t.year, t.month, t.day)) items[i],
+      ];
+}
 
-  RencanaItem? get hariIni {
-    final i = indexHariIni;
-    return i == null ? null : items[i];
-  }
-
-  RencanaItem? get besok {
-    final i = indexHariIni;
-    if (i == null || i + 1 >= items.length) return null;
-    return items[i + 1];
-  }
-} 
+String labelWaktu(int i, int kali) =>
+    kali == 1 ? '' : (i % kali == 0 ? 'Pagi' : 'Sore');
