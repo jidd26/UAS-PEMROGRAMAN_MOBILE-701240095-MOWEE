@@ -39,7 +39,7 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
     for (final b in widget.menu?.bahan ?? <BahanMenu>[]) {
       // Bahan yang sudah dihapus dilewati.
       if (semua.any((x) => x.id == b.bahanId)) {
-        _rows.add(_Row(bahanId: b.bahanId, text: _fmt(b.jumlah)));
+        _rows.add(_Row(bahanId: b.bahanId, text: '${b.jumlah}' /* UBAH */));
       }
     }
   }
@@ -53,10 +53,8 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
     super.dispose();
   }
 
-  String _fmt(double v) =>
-      v == v.roundToDouble() ? v.toInt().toString() : v.toString();
-
-  double? _parse(String s) => double.tryParse(s.replaceAll(',', '.'));
+  // UBAH: hanya angka bulat
+  int? _parse(String s) => int.tryParse(s);
 
   Bahan? _find(List<Bahan> semua, String? id) {
     for (final b in semua) {
@@ -70,7 +68,7 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
     for (final r in _rows) {
       final b = _find(semua, r.bahanId);
       final j = _parse(r.jumlah.text);
-      if (b != null && j != null) t += b.harga * j;
+      if (b != null && j != null) t += b.harga * j / b.isi; // UBAH
     }
     return t.round();
   }
@@ -192,7 +190,7 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
             Text('Bahan yang dipakai',
                 style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 4),
-            const Text('Jumlah memakai satuan bahan (kg, ikat, dan lain-lain)',
+            const Text('Isi jumlah yang dipakai, mis. 1 butir atau 100 gram' /* UBAH */,
                 style: TextStyle(color: AppColors.sogan, fontSize: 12.5)),
             const SizedBox(height: 12),
             if (semua.isEmpty)
@@ -289,7 +287,7 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
                       DropdownMenuItem(
                         value: b.id,
                         child: Text(
-                          '${b.nama} (${rupiah(b.harga)}/${b.satuan})',
+                          '${b.nama} (${rupiah(b.harga)}/${b.isi} ${b.satuan})', // UBAH
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -310,13 +308,13 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
           const SizedBox(height: 10),
           TextFormField(
             controller: row.jumlah,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            keyboardType: TextInputType.number, // UBAH
             inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+              FilteringTextInputFormatter.digitsOnly, // UBAH
             ],
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
-              hintText: 'Jumlah, misalnya 0,1',
+              hintText: 'Jumlah, misalnya 1' /* UBAH */,
               suffixText: satuan,
               prefixIcon: const Icon(Icons.scale_outlined),
             ),

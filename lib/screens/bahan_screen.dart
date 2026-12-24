@@ -188,7 +188,7 @@ class _BahanTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             fontSize: 15, fontWeight: FontWeight.w800)),
-                    Text('${rupiah(bahan.harga)} / ${bahan.satuan}',
+                    Text('${rupiah(bahan.harga)} / ${bahan.isi} ${bahan.satuan}', // UBAH
                         style: const TextStyle(
                             color: AppColors.sogan, fontSize: 12.5)),
                   ],

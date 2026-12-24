@@ -4,12 +4,12 @@ import 'package:mowee/models/bahan.dart';
 import 'package:mowee/models/menu.dart';
 import 'package:mowee/services/rekomendasi.dart';
 
-Menu _menu(String id, double jumlah) => Menu(id: id, nama: 'Menu $id', bahan: [
-      BahanMenu(bahanId: 'b', nama: 'Bahan', satuan: 'kg', jumlah: jumlah),
+Menu _menu(String id, int jumlah) => Menu(id: id, nama: 'Menu $id', bahan: [
+      BahanMenu(bahanId: 'b', nama: 'Bahan', satuan: 'butir', jumlah: jumlah),
     ]);
 
 void main() {
-  const bahan = [Bahan(id: 'b', nama: 'Bahan', harga: 1000, satuan: 'kg')];
+  const bahan = [Bahan(id: 'b', nama: 'Bahan', harga: 1000, satuan: 'butir')];
   final semua = [_menu('1', 5), _menu('2', 8), _menu('3', 10)]; // 5k, 8k, 10k
 
   test('rekomendasi 7 hari tidak melebihi budget', () {

@@ -5,8 +5,6 @@ import '../models/bahan.dart';
 import '../providers/bahan_provider.dart';
 import '../theme/app_colors.dart';
 
-const _satuanList = ['kg', 'ikat', 'papan', 'butir', 'liter'];
-
 Future<void> showBahanSheet(BuildContext context, {Bahan? bahan}) {
   return showModalBottomSheet<void>(
     context: context,
@@ -37,7 +35,10 @@ class _BahanFormState extends State<_BahanForm> {
   late final _nama = TextEditingController(text: widget.bahan?.nama ?? '');
   late final _harga = TextEditingController(
       text: widget.bahan == null ? '' : widget.bahan!.harga.toString());
-  late String _satuan = widget.bahan?.satuan ?? 'kg';
+  late String _satuan = widget.bahan?.satuan ?? 'gram';
+  // NEW: isi sekali beli
+  late final _isi = TextEditingController(
+      text: widget.bahan == null ? '' : widget.bahan!.isi.toString());
   bool _saving = false;
 
   bool get _isEdit => widget.bahan != null;
@@ -46,6 +47,7 @@ class _BahanFormState extends State<_BahanForm> {
   void dispose() {
     _nama.dispose();
     _harga.dispose();
+    _isi.dispose(); // NEW
     super.dispose();
   }
 
@@ -61,6 +63,7 @@ class _BahanFormState extends State<_BahanForm> {
       nama: _nama.text.trim(),
       harga: int.parse(_harga.text),
       satuan: _satuan,
+      isi: int.parse(_isi.text), // NEW
     );
     final err = _isEdit ? await provider.update(data) : await provider.add(data);
     if (!mounted) return;
@@ -114,7 +117,7 @@ class _BahanFormState extends State<_BahanForm> {
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               decoration: const InputDecoration(
-                hintText: 'Harga per satuan',
+                hintText: 'Harga sekali beli' /* UBAH */,
                 prefixIcon: Icon(Icons.payments_outlined),
                 prefixText: 'Rp ',
               ),
@@ -135,7 +138,7 @@ class _BahanFormState extends State<_BahanForm> {
             Wrap(
               spacing: 8,
               children: [
-                for (final s in _satuanList)
+                for (final s in daftarSatuan) // UBAH
                   ChoiceChip(
                     label: Text(s),
                     selected: _satuan == s,
@@ -155,6 +158,35 @@ class _BahanFormState extends State<_BahanForm> {
                   ),
               ],
             ),
+            const SizedBox(height: 14),
+            // NEW: isi sekali beli
+            TextFormField(
+              controller: _isi,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              decoration: InputDecoration(
+                hintText: 'Dapat berapa, mis. 10',
+                prefixIcon: const Icon(Icons.scale_outlined),
+                suffixText: _satuan,
+              ),
+              validator: (v) {
+                final n = int.tryParse(v ?? '');
+                if (n == null || n <= 0) return 'Isi harus lebih dari 0';
+                return null;
+              },
+            ),
+            // NEW: tombol cepat untuk berat dan cairan
+            if (_satuan == 'gram' || _satuan == 'ml')
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final n in [100, 250, 500, 1000])
+                    ActionChip(
+                      label: Text('$n $_satuan'),
+                      onPressed: () => _isi.text = '$n',
+                    ),
+                ],
+              ),
             const SizedBox(height: 24),
             FilledButton(
               onPressed: _saving ? null : _save,

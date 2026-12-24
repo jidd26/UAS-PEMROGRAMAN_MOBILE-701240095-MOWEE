@@ -4,12 +4,13 @@ import 'package:mowee/utils/format.dart';
 
 void main() {
   test('Bahan toMap dan fromMap konsisten', () {
-    const b = Bahan(nama: 'Telur ayam', harga: 28000, satuan: 'kg');
+    const b = Bahan(nama: 'Telur ayam', harga: 28000, satuan: 'butir', isi: 10);
     final copy = Bahan.fromMap('abc', b.toMap());
     expect(copy.id, 'abc');
     expect(copy.nama, 'Telur ayam');
     expect(copy.harga, 28000);
-    expect(copy.satuan, 'kg');
+    expect(copy.satuan, 'butir');
+    expect(copy.isi, 10);
   });
 
   test('rupiah memberi pemisah ribuan', () {

@@ -4,7 +4,7 @@ class BahanMenu {
   final String bahanId;
   final String nama;
   final String satuan;
-  final double jumlah;
+  final int jumlah; // UBAH: angka bulat
 
   const BahanMenu({
     required this.bahanId,
@@ -13,12 +13,17 @@ class BahanMenu {
     required this.jumlah,
   });
 
-  factory BahanMenu.fromMap(Map<String, dynamic> m) => BahanMenu(
-        bahanId: (m['bahanId'] as String?) ?? '',
-        nama: (m['nama'] as String?) ?? '',
-        satuan: (m['satuan'] as String?) ?? '',
-        jumlah: (m['jumlah'] as num?)?.toDouble() ?? 0,
-      );
+  factory BahanMenu.fromMap(Map<String, dynamic> m) {
+    final lama = (m['satuan'] as String?) ?? '';
+    final j = (m['jumlah'] as num?)?.toDouble() ?? 0;
+    return BahanMenu(
+      bahanId: (m['bahanId'] as String?) ?? '',
+      nama: (m['nama'] as String?) ?? '',
+      satuan: satuanBaru(lama),
+      // UBAH: 0,1 kg lama jadi 100 gram
+      jumlah: (j * faktorSatuan(lama)).ceil(),
+    );
+  }
 
   Map<String, dynamic> toMap() => {
         'bahanId': bahanId,
@@ -69,7 +74,10 @@ class Menu {
     var total = 0.0;
     for (final b in bahan) {
       final cocok = semua.where((x) => x.id == b.bahanId);
-      if (cocok.isNotEmpty) total += cocok.first.harga * b.jumlah;
+      // UBAH: harga dibagi isi sekali beli
+      if (cocok.isNotEmpty) {
+        total += cocok.first.harga * b.jumlah / cocok.first.isi;
+      }
     }
     return total.round();
   }
