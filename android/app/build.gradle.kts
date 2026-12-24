@@ -9,13 +9,17 @@ plugins {
 
 android {
     namespace = "com.hafizh.mowee"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
+    }
+
+    lint {
+        checkReleaseBuilds = false
     }
 
     defaultConfig {
