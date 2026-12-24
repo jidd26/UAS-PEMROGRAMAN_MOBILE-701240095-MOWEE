@@ -15,7 +15,7 @@ class _FadeIndexedStackState extends State<FadeIndexedStack>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 280),
+    duration: const Duration(milliseconds: 350),
     value: 1,
   );
   late final Animation<double> _fade =
@@ -36,6 +36,11 @@ class _FadeIndexedStackState extends State<FadeIndexedStack>
   @override
   Widget build(BuildContext context) => FadeTransition(
         opacity: _fade,
-        child: IndexedStack(index: widget.index, children: widget.children),
+        // UBAH: tab juga naik sedikit
+        child: SlideTransition(
+          position: Tween(begin: const Offset(0, 0.03), end: Offset.zero)
+              .animate(_fade),
+          child: IndexedStack(index: widget.index, children: widget.children),
+        ),
       );
 }

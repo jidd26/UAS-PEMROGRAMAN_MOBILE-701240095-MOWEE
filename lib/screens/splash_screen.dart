@@ -31,11 +31,13 @@ class _SplashScreenState extends State<SplashScreen>
     if (!mounted) return;
     final loggedIn = context.read<AuthProvider>().isLoggedIn;
     Navigator.of(context).pushReplacement(PageRouteBuilder(
-      transitionDuration: const Duration(milliseconds: 700),
+      transitionDuration: const Duration(milliseconds: 1000),
     pageBuilder: (_, _, _) =>
     loggedIn ? const HomeShell() : const LoginScreen(),
 transitionsBuilder: (_, anim, _, child) =>
-    FadeTransition(opacity: anim, child: child),
+    FadeTransition(
+        opacity: CurvedAnimation(parent: anim, curve: Curves.easeInOut),
+        child: child),
     ));
   }
 
@@ -68,7 +70,8 @@ transitionsBuilder: (_, anim, _, child) =>
                   ScaleTransition(
                     scale: Tween(begin: 0.88, end: 1.0).animate(curved),
                     child: FadeTransition(
-                        opacity: fade, child: const LogoBadge(size: 220)),
+                        opacity: fade, child: const Hero(
+                            tag: 'logo', child: LogoBadge(size: 220))),
                   ),
                   const SizedBox(height: 28),
                   FadeTransition(

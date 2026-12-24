@@ -4,6 +4,7 @@ import '../models/menu.dart';
 import '../providers/bahan_provider.dart';
 import '../providers/menu_provider.dart';
 import '../theme/app_colors.dart';
+import '../widgets/muncul.dart'; // NEW
 import '../utils/format.dart';
 import '../widgets/app_dialog.dart';
 import '../widgets/empty_state.dart';
@@ -68,7 +69,7 @@ class MenuScreen extends StatelessWidget {
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (_, i) {
         final m = p.items[i];
-        return Material(
+        return Muncul(key: ValueKey(m.id), urutan: i, child: Material(
           color: AppColors.kapas,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
@@ -121,7 +122,7 @@ class MenuScreen extends StatelessWidget {
               ),
             ),
           ),
-        );
+        ));
       },
     );
   }

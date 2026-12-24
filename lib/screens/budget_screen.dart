@@ -9,6 +9,7 @@ import '../providers/menu_provider.dart';
 import '../providers/rencana_provider.dart';
 import '../services/rekomendasi.dart';
 import '../theme/app_colors.dart';
+import '../widgets/muncul.dart'; // NEW
 import '../utils/format.dart';
 import '../widgets/app_dialog.dart';
 
@@ -256,12 +257,12 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 style: TextStyle(color: AppColors.sogan, fontSize: 12.5)),
             const SizedBox(height: 12),
             for (var i = 0; i < hasil.length; i++) ...[
-              _MenuRow(
+              Muncul(key: ValueKey('$i-${hasil[i].id}'), urutan: i, child: _MenuRow(
                 hari: _labelHari(i),
                 menu: hasil[i],
                 biaya: hasil[i].biaya(bahan),
                 onGanti: () => _ganti(i),
-              ),
+              )),
               const SizedBox(height: 10),
             ],
             const SizedBox(height: 12),

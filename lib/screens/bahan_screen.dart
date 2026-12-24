@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../models/bahan.dart';
 import '../providers/bahan_provider.dart';
 import '../theme/app_colors.dart';
+import '../widgets/muncul.dart'; // NEW
 import '../utils/format.dart';
 import '../widgets/app_dialog.dart';
 import '../widgets/bahan_form_sheet.dart';
@@ -83,7 +84,7 @@ class _BahanScreenState extends State<BahanScreen> {
       itemBuilder: (_, i) {
         final b = p.items[i];
         // NEW: geser ke kiri untuk hapus, lalu konfirmasi
-        return Dismissible(
+        return Muncul(key: ValueKey(b.id), urutan: i, child: Dismissible(
           key: ValueKey(b.id),
           direction: DismissDirection.endToStart,
           confirmDismiss: (_) async {
@@ -103,7 +104,7 @@ class _BahanScreenState extends State<BahanScreen> {
             bahan: b,
             onEdit: () => showBahanSheet(context, bahan: b),
           ),
-        );
+        ));
       },
     );
   }

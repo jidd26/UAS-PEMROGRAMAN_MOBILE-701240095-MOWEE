@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../theme/app_colors.dart';
+import '../widgets/muncul.dart'; // NEW
 import '../utils/validators.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/auth_widgets.dart';
@@ -75,7 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const LogoBadge(size: 84),
+                      const Hero(tag: 'logo', child: LogoBadge(size: 84)), // UBAH
                       const SizedBox(height: 14),
                       Text('Selamat datang',
                           style: t.headlineMedium
@@ -94,7 +95,7 @@ class _LoginScreenState extends State<LoginScreen> {
               offset: const Offset(0, -30),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: AuthCard(
+                child: Muncul(urutan: 4, child: AuthCard(
                   child: Form(
                     key: _form,
                     child: Column(
@@ -157,7 +158,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                     ),
                   ),
-                ),
+                )),
               ),
             ),
           ],

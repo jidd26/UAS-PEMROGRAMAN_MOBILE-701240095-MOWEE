@@ -4,6 +4,7 @@ import '../models/rencana.dart';
 import '../providers/jam_masak_provider.dart';
 import '../providers/rencana_provider.dart';
 import '../theme/app_colors.dart';
+import '../widgets/muncul.dart'; // NEW
 import '../utils/format.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/error_view.dart';
@@ -71,7 +72,7 @@ class RencanaScreen extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         for (var i = 0; i < aktif.items.length; i++)
-          _DayRow(
+          Muncul(urutan: i, child: _DayRow(
             tanggal: aktif.tanggalHari(i),
             item: aktif.items[i],
             hariIni: aktif.indexHariIni == i,
@@ -81,7 +82,7 @@ class RencanaScreen extends StatelessWidget {
                   ? fmtJam(h.jam, h.menit)
                   : null;
             }(),
-          ),
+          )),
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
           child: OutlinedButton.icon(

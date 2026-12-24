@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
+import 'geser_transition.dart'; // NEW
 
 class AppTheme {
   static OutlineInputBorder _border(Color c, [double w = 1.5]) =>
@@ -53,7 +54,7 @@ class AppTheme {
       // NEW: transisi halus antar halaman
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.android: GeserTransition() /* UBAH */,
         },
       ),
       // NEW: tombol garis, padding diperkecil biar teks muat
