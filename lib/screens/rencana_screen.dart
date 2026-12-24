@@ -134,7 +134,7 @@ class _DayRow extends StatelessWidget {
             child: Text(singkatHari(tanggal),
                 style: TextStyle(
                     fontSize: 11,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: hariIni ? Colors.white : AppColors.kopi)),
           ),
           const SizedBox(width: 14),
@@ -146,7 +146,7 @@ class _DayRow extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontSize: 15, fontWeight: FontWeight.w800)),
+                        fontSize: 15, fontWeight: FontWeight.w700)),
                 Text('${rupiah(item.biaya)} · ${item.jumlahBahan} bahan',
                     style: const TextStyle(
                         color: AppColors.sogan, fontSize: 12.5)),
@@ -161,7 +161,7 @@ class _DayRow extends StatelessWidget {
                 style: const TextStyle(
                     color: AppColors.terakota,
                     fontSize: 12.5,
-                    fontWeight: FontWeight.w800)),
+                    fontWeight: FontWeight.w700)),
           ],
         ],
       ),

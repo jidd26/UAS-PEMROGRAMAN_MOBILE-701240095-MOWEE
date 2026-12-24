@@ -20,7 +20,7 @@ class AppTheme {
       error: AppColors.cabai,
       outline: AppColors.rotan,
     );
-    final base = GoogleFonts.nunitoTextTheme().apply(
+    final base = GoogleFonts.quicksandTextTheme() /* UBAH: font lebih soft */.apply(
       bodyColor: AppColors.kopi,
       displayColor: AppColors.kopi,
     );
@@ -30,11 +30,11 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.kremGading,
       textTheme: base.copyWith(
-        headlineLarge: GoogleFonts.fraunces(
-            fontSize: 32, fontWeight: FontWeight.w800, color: AppColors.kopi),
-        headlineMedium: GoogleFonts.fraunces(
-            fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.kopi),
-        titleLarge: GoogleFonts.fraunces(
+        headlineLarge: GoogleFonts.quicksand(
+            fontSize: 32, fontWeight: FontWeight.w700, color: AppColors.kopi),
+        headlineMedium: GoogleFonts.quicksand(
+            fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.kopi),
+        titleLarge: GoogleFonts.quicksand(
             fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.kopi),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -50,25 +50,38 @@ class AppTheme {
         errorBorder: _border(AppColors.cabai),
         focusedErrorBorder: _border(AppColors.cabai, 2),
       ),
+      // NEW: transisi halus antar halaman
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+        },
+      ),
+      // NEW: tombol garis, padding diperkecil biar teks muat
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+        ),
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
+          padding: const EdgeInsets.symmetric(horizontal: 16), // NEW
           shape: const StadiumBorder(),
           textStyle:
-              GoogleFonts.nunito(fontSize: 15, fontWeight: FontWeight.w800),
+              GoogleFonts.quicksand(fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.terakota,
           textStyle:
-              GoogleFonts.nunito(fontSize: 13, fontWeight: FontWeight.w800),
+              GoogleFonts.quicksand(fontSize: 13, fontWeight: FontWeight.w700),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.kopi,
-        contentTextStyle: GoogleFonts.nunito(color: AppColors.kapas),
+        contentTextStyle: GoogleFonts.quicksand(color: AppColors.kapas),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     );

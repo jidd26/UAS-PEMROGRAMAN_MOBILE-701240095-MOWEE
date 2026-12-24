@@ -96,7 +96,7 @@ class MenuScreen extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                                fontSize: 15, fontWeight: FontWeight.w800)),
+                                fontSize: 15, fontWeight: FontWeight.w700)),
                         Text(
                             '${m.bahan.length} bahan · ${rupiah(m.biaya(semua))}'
                             '${m.tag.isEmpty ? '' : ' · ${m.tag.map(labelTag).join(', ')}'}',

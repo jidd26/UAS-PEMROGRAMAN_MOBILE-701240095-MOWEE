@@ -39,7 +39,7 @@ class PengaturanScreen extends StatelessWidget {
             style: const TextStyle(
                 color: AppColors.terakota,
                 fontSize: 13,
-                fontWeight: FontWeight.w800)),
+                fontWeight: FontWeight.w700)),
       );
 
   Widget _card(List<Widget> children) => Container(
@@ -66,7 +66,7 @@ class PengaturanScreen extends StatelessWidget {
                   children: [
                     Text(title,
                         style: const TextStyle(
-                            fontSize: 15, fontWeight: FontWeight.w800)),
+                            fontSize: 15, fontWeight: FontWeight.w700)),
                     if (sub != null)
                       Text(sub,
                           style: const TextStyle(
@@ -108,7 +108,7 @@ class PengaturanScreen extends StatelessWidget {
                 Text(ringkas,
                     style: const TextStyle(
                         color: AppColors.terakota,
-                        fontWeight: FontWeight.w800)),
+                        fontWeight: FontWeight.w700)),
                 const Icon(Icons.chevron_right, color: AppColors.sogan),
               ]),
               onTap: () => Navigator.of(context).push(
@@ -142,7 +142,7 @@ class PengaturanScreen extends StatelessWidget {
                 const Text('v1.0.0',
                     style: TextStyle(
                         color: AppColors.terakota,
-                        fontWeight: FontWeight.w800))),
+                        fontWeight: FontWeight.w700))),
           ]),
         ],
       ),

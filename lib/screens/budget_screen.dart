@@ -54,7 +54,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
       side: BorderSide(color: value ? AppColors.pandan : AppColors.rotan),
       shape: const StadiumBorder(),
       labelStyle: TextStyle(
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         color: value ? Colors.white : AppColors.kopi,
       ),
       onSelected: (v) {
@@ -209,7 +209,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
               style: TextStyle(
                   color: AppColors.sogan,
                   fontSize: 12.5,
-                  fontWeight: FontWeight.w800)),
+                  fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
            TextField(
             controller: _budget,
@@ -229,7 +229,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
               style: TextStyle(
                   color: AppColors.sogan,
                   fontSize: 12.5,
-                  fontWeight: FontWeight.w800)),
+                  fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -360,7 +360,7 @@ class _MenuRow extends StatelessWidget {
             backgroundColor: AppColors.pasir,
             child: Text(hari.substring(0, 3).toUpperCase(),
                 style: const TextStyle(
-                    fontSize: 11, fontWeight: FontWeight.w800)),
+                    fontSize: 11, fontWeight: FontWeight.w700)),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -371,7 +371,7 @@ class _MenuRow extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontSize: 15, fontWeight: FontWeight.w800)),
+                        fontSize: 15, fontWeight: FontWeight.w700)),
                 Text('${rupiah(biaya)} · ${menu.bahan.length} bahan',
                     style: const TextStyle(
                         color: AppColors.sogan, fontSize: 12.5)),
@@ -463,7 +463,7 @@ class _GantiSheetState extends State<_GantiSheet> {
                               borderRadius: BorderRadius.circular(16)),
                           title: Text(m.nama,
                               style: const TextStyle(
-                                  fontWeight: FontWeight.w800)),
+                                  fontWeight: FontWeight.w700)),
                           subtitle: Text(
                               '${rupiah(m.biaya(widget.bahan))} · ${m.bahan.length} bahan'),
                           trailing: Icon(

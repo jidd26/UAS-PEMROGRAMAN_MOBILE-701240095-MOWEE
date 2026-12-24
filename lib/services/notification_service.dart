@@ -1,3 +1,4 @@
+import 'dart:ui' show Color; // NEW
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -21,6 +22,9 @@ class NotificationService {
       channelDescription: 'Pengingat menu sesuai jam masak',
       importance: Importance.high,
       priority: Priority.high,
+      // NEW: warna Mowee dan kategori pengingat
+      color: Color(0xFFB85C38),
+      category: AndroidNotificationCategory.reminder,
     ),
   );
 
@@ -78,7 +82,7 @@ class NotificationService {
       final item = rencana.items[i];
       await _plugin.zonedSchedule(
         id: 100 + i,
-        title: 'Waktunya masak!',
+        title: 'Yuk, waktunya masak 🍳', // UBAH
         body: '${item.nama} · ${rupiah(item.biaya)}',
         scheduledDate: waktu,
         notificationDetails: _details,

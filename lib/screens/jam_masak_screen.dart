@@ -91,7 +91,7 @@ class JamMasakScreen extends StatelessWidget {
                     children: [
                       Text('Jam sama tiap hari',
                           style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w800)),
+                              fontSize: 16, fontWeight: FontWeight.w700)),
                       Text('Matikan untuk atur per hari',
                           style: TextStyle(
                               color: AppColors.sogan, fontSize: 12.5)),
@@ -144,7 +144,7 @@ class _HariRow extends StatelessWidget {
           Expanded(
             child: Text(nama,
                 style:
-                    const TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                    const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           ),
           InkWell(
             borderRadius: BorderRadius.circular(16),
@@ -164,7 +164,7 @@ class _HariRow extends StatelessWidget {
                   const SizedBox(width: 6),
                   Text(h.aktif ? fmtJam(h.jam, h.menit) : 'Libur',
                       style: TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           fontSize: 13,
                           color:
                               h.aktif ? AppColors.pandan : AppColors.sogan)),

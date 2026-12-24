@@ -128,7 +128,7 @@ class AccountScreen extends StatelessWidget {
                         style: TextStyle(
                             color: AppColors.cabai,
                             fontSize: 16,
-                            fontWeight: FontWeight.w800)),
+                            fontWeight: FontWeight.w700)),
                   ],
                 ),
               ),
@@ -184,7 +184,7 @@ class _MenuRow extends StatelessWidget {
                 children: [
                   Text(title,
                       style: const TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.w800)),
+                          fontSize: 15, fontWeight: FontWeight.w700)),
                   Text(subtitle,
                       style: const TextStyle(
                           color: AppColors.sogan, fontSize: 12)),

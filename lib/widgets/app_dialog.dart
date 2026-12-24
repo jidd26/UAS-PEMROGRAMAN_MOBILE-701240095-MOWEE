@@ -16,7 +16,7 @@ Future<bool?> showConfirmDialog(
     barrierDismissible: true,
     barrierLabel: 'Tutup',
     barrierColor: const Color(0x8C3B2A20),
-    transitionDuration: const Duration(milliseconds: 220),
+    transitionDuration: const Duration(milliseconds: 320),
     pageBuilder: (ctx, _, _) => Center(
       child: Material(
         color: Colors.transparent,
@@ -63,7 +63,11 @@ Future<bool?> showConfirmDialog(
                           side: const BorderSide(
                               color: AppColors.rotan, width: 1.5),
                         ),
-                        child: const Text('Batal'),
+                        // UBAH: teks tidak turun baris
+                        child: const FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text('Batal', maxLines: 1),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -74,7 +78,11 @@ Future<bool?> showConfirmDialog(
                           backgroundColor: confirmColor,
                           minimumSize: const Size.fromHeight(48),
                         ),
-                        child: Text(confirmLabel),
+                        // UBAH
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(confirmLabel, maxLines: 1),
+                        ),
                       ),
                     ),
                   ],
@@ -85,12 +93,18 @@ Future<bool?> showConfirmDialog(
         ),
       ),
     ),
+    // UBAH: fade + membesar lembut
     transitionBuilder: (_, anim, _, child) {
-      final curved = CurvedAnimation(parent: anim, curve: Curves.easeOutCubic);
+      final fade = CurvedAnimation(parent: anim, curve: Curves.easeOut);
+      final scale = CurvedAnimation(
+        parent: anim,
+        curve: Curves.easeOutBack,
+        reverseCurve: Curves.easeInCubic,
+      );
       return FadeTransition(
-        opacity: curved,
+        opacity: fade,
         child: ScaleTransition(
-          scale: Tween<double>(begin: 0.88, end: 1).animate(curved),
+          scale: Tween<double>(begin: 0.92, end: 1).animate(scale),
           child: child,
         ),
       );

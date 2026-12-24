@@ -133,7 +133,7 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
       side: BorderSide(color: on ? AppColors.pandan : AppColors.rotan),
       shape: const StadiumBorder(),
       labelStyle: TextStyle(
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         color: on ? Colors.white : AppColors.kopi,
       ),
       onSelected: (v) => setState(() => v ? _tag.add(value) : _tag.remove(value)),
@@ -177,7 +177,7 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
                 style: TextStyle(
                     color: AppColors.sogan,
                     fontSize: 12.5,
-                    fontWeight: FontWeight.w800)),
+                    fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -236,7 +236,7 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
                       style: const TextStyle(
                           color: AppColors.pandan,
                           fontSize: 17,
-                          fontWeight: FontWeight.w800)),
+                          fontWeight: FontWeight.w700)),
                 ],
               ),
             ),

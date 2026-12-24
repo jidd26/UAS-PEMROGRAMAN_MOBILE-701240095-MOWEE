@@ -133,7 +133,7 @@ class _BahanFormState extends State<_BahanForm> {
                 style: TextStyle(
                     color: AppColors.sogan,
                     fontSize: 12.5,
-                    fontWeight: FontWeight.w800)),
+                    fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -151,7 +151,7 @@ class _BahanFormState extends State<_BahanForm> {
                             : AppColors.rotan),
                     shape: const StadiumBorder(),
                     labelStyle: TextStyle(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: _satuan == s ? Colors.white : AppColors.kopi,
                     ),
                     onSelected: (_) => setState(() => _satuan = s),

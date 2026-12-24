@@ -82,10 +82,27 @@ class _BahanScreenState extends State<BahanScreen> {
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (_, i) {
         final b = p.items[i];
-        return _BahanTile(
-          bahan: b,
-          onEdit: () => showBahanSheet(context, bahan: b),
-          onDelete: () => _delete(b),
+        // NEW: geser ke kiri untuk hapus, lalu konfirmasi
+        return Dismissible(
+          key: ValueKey(b.id),
+          direction: DismissDirection.endToStart,
+          confirmDismiss: (_) async {
+            await _delete(b);
+            return false; // daftar diperbarui oleh provider
+          },
+          background: Container(
+            alignment: Alignment.centerRight,
+            padding: const EdgeInsets.only(right: 24),
+            decoration: BoxDecoration(
+              color: AppColors.cabai,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: const Icon(Icons.delete_outline, color: Colors.white),
+          ),
+          child: _BahanTile(
+            bahan: b,
+            onEdit: () => showBahanSheet(context, bahan: b),
+          ),
         );
       },
     );
@@ -149,12 +166,10 @@ class _BahanScreenState extends State<BahanScreen> {
 class _BahanTile extends StatelessWidget {
   final Bahan bahan;
   final VoidCallback onEdit;
-  final VoidCallback onDelete;
 
   const _BahanTile({
     required this.bahan,
     required this.onEdit,
-    required this.onDelete,
   });
 
   @override
@@ -187,7 +202,7 @@ class _BahanTile extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 15, fontWeight: FontWeight.w800)),
+                            fontSize: 15, fontWeight: FontWeight.w700)),
                     Text('${rupiah(bahan.harga)} / ${bahan.isi} ${bahan.satuan}', // UBAH
                         style: const TextStyle(
                             color: AppColors.sogan, fontSize: 12.5)),
@@ -199,12 +214,6 @@ class _BahanTile extends StatelessWidget {
                 icon: const Icon(Icons.edit_outlined,
                     size: 20, color: AppColors.sogan),
                 onPressed: onEdit,
-              ),
-              IconButton(
-                tooltip: 'Hapus',
-                icon: const Icon(Icons.delete_outline,
-                    size: 20, color: AppColors.cabai),
-                onPressed: onDelete,
               ),
             ],
           ),

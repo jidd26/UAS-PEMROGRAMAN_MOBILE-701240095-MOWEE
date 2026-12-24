@@ -218,7 +218,7 @@ class _TodayMenuCard extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.w800)),
+                        fontSize: 16, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text('${rupiah(cost)} · $ingredients bahan',
                     style: const TextStyle(
@@ -242,7 +242,7 @@ class _TodayMenuCard extends StatelessWidget {
                             style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 11.5,
-                                fontWeight: FontWeight.w800)),
+                                fontWeight: FontWeight.w700)),
                       ],
                     ),
                   ),
@@ -313,7 +313,7 @@ class _TomorrowTile extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontSize: 15, fontWeight: FontWeight.w800)),
+                        fontSize: 15, fontWeight: FontWeight.w700)),
                 Text(subtitle,
                     style: const TextStyle(
                         color: AppColors.sogan, fontSize: 12)),

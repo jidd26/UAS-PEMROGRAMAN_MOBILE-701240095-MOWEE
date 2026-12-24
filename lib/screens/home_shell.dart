@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../widgets/fade_indexed_stack.dart'; // NEW
 import '../widgets/floating_nav_bar.dart';
 import '../widgets/reminder_sync.dart';
 import 'account_screen.dart';
@@ -37,7 +38,7 @@ class _HomeShellState extends State<HomeShell> {
     return ReminderSync(
       child: Scaffold(
         extendBody: true,
-        body: IndexedStack(
+        body: FadeIndexedStack( // UBAH
           index: _index,
           children: [
             HomeScreen(onCreatePlan: _bukaBudget),

@@ -18,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1200),
+    duration: const Duration(milliseconds: 1600),
   )..forward();
 
   @override
@@ -31,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen>
     if (!mounted) return;
     final loggedIn = context.read<AuthProvider>().isLoggedIn;
     Navigator.of(context).pushReplacement(PageRouteBuilder(
-      transitionDuration: const Duration(milliseconds: 500),
+      transitionDuration: const Duration(milliseconds: 700),
     pageBuilder: (_, _, _) =>
     loggedIn ? const HomeShell() : const LoginScreen(),
 transitionsBuilder: (_, anim, _, child) =>
@@ -47,8 +47,13 @@ transitionsBuilder: (_, anim, _, child) =>
 
   @override
   Widget build(BuildContext context) {
-    final curved = CurvedAnimation(parent: _c, curve: Curves.easeOutBack);
-    final fade = CurvedAnimation(parent: _c, curve: Curves.easeOut);
+    // UBAH: logo muncul dulu, teks menyusul
+    final curved = CurvedAnimation(
+        parent: _c, curve: const Interval(0, 0.7, curve: Curves.easeOutCubic));
+    final fade = CurvedAnimation(
+        parent: _c, curve: const Interval(0, 0.6, curve: Curves.easeOut));
+    final teks = CurvedAnimation(
+        parent: _c, curve: const Interval(0.35, 1, curve: Curves.easeOut));
 
     return Scaffold(
       body: Container(
@@ -61,13 +66,13 @@ transitionsBuilder: (_, anim, _, child) =>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   ScaleTransition(
-                    scale: Tween(begin: 0.6, end: 1.0).animate(curved),
+                    scale: Tween(begin: 0.88, end: 1.0).animate(curved),
                     child: FadeTransition(
                         opacity: fade, child: const LogoBadge(size: 220)),
                   ),
                   const SizedBox(height: 28),
                   FadeTransition(
-                    opacity: fade,
+                    opacity: teks,
                     child: Text('Mowee',
                         style: Theme.of(context)
                             .textTheme
@@ -76,7 +81,7 @@ transitionsBuilder: (_, anim, _, child) =>
                   ),
                   const SizedBox(height: 6),
                   FadeTransition(
-                    opacity: fade,
+                    opacity: teks,
                     child: const Text(
                       'Menu seminggu, dompet tenang',
                       style: TextStyle(
