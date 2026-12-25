@@ -6,9 +6,24 @@ Aplikasi Flutter untuk menyusun **menu masakan seminggu sesuai budget**, dibuat 
 |---|---|
 | Nama | M. Zahid Abdul Hafizh |
 | NIM | 701240095 |
+| Kelas | SI 5D |
 | Program Studi | Sistem Informasi, UIN Sulthan Thaha Saifuddin Jambi |
 | Mata Kuliah | Pemrograman Mobile (SIF65005) |
 | Dosen | Ahmad Nasukha |
+
+## Masalah yang Diselesaikan
+
+Anak kos sering bingung mau masak apa, lupa bahan yang dibutuhkan, dan uang belanja habis sebelum seminggu. Mowee menghitung biaya tiap menu dan menyusun menu mingguan sesuai budget.
+
+## Screenshot
+
+| Splash | Login | Daftar | Beranda |
+|---|---|---|---|
+| <img src="screenshots/splash.jpg" width="200"> | <img src="screenshots/login.jpg" width="200"> | <img src="screenshots/daftar.jpg" width="200"> | <img src="screenshots/beranda.jpg" width="200"> |
+
+| Tambah Bahan | Tambah Menu | Cari Menu | Akun |
+|---|---|---|---|
+| <img src="screenshots/tambah-bahan.jpg" width="200"> | <img src="screenshots/tambah-menu.jpg" width="200"> | <img src="screenshots/cari-menu.jpg" width="200"> | <img src="screenshots/akun.jpg" width="200"> |
 
 ## Fitur
 
@@ -36,6 +51,19 @@ Contoh: telur Rp20.000 isi 10 butir, dipakai 1 butir, biayanya Rp2.000.
 - Provider (state management)
 - flutter_local_notifications dan timezone
 - google_fonts (Quicksand)
+
+Versi Flutter: 3.x (Dart 3.14.2 atau lebih baru).
+
+## Sumber Paket dan Aset
+
+- Paket diambil dari [pub.dev](https://pub.dev), daftar dan versinya ada di `pubspec.yaml`.
+- Font Quicksand dari [Google Fonts](https://fonts.google.com/specimen/Quicksand).
+- Ikon antarmuka dari Material Icons.
+
+## Unduh dan Video
+
+- APK: [GitHub Releases](https://github.com/jidd26/UAS-PEMROGRAMAN_MOBILE-701240095-MOWEE/releases/latest)
+- Video penjelasan: *(menyusul)*
 
 ## Struktur Folder
 
