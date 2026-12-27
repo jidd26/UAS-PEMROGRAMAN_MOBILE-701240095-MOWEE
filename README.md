@@ -63,7 +63,7 @@ Versi Flutter: 3.x (Dart 3.14.2 atau lebih baru).
 ## Unduh dan Video
 
 - APK: [GitHub Releases](https://github.com/jidd26/UAS-PEMROGRAMAN_MOBILE-701240095-MOWEE/releases/latest)
-- Video penjelasan: *(menyusul)*
+- Video penjelasan: (https://drive.google.com/drive/folders/1HZZWlG3IxEf5wiB5IUdfh3XgBmE86z6d)
 
 ## Struktur Folder
 
